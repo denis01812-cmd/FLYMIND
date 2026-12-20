@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101923" />
+    <title>FLYMIND — жизнь Миры</title>
+  </head>
+  <body>
+    <div id="game">
+      <div id="hud">
+        <div class="brand"><span class="brand-mark">F</span><div><b>FLYMIND</b><small>ЖИЗНЬ МИРЫ</small></div></div>
+        <div class="stats">
+          <div><small>ВОЗРАСТ</small><b id="age">18 лет</b></div>
+          <div><small>ДЕНЬГИ</small><b id="money">1 000 ₽</b></div>
+          <div><small>СЫТОСТЬ</small><b id="hunger">72%</b></div>
+          <div><small>ЭНЕРГИЯ</small><b id="energy">86%</b></div>
+        </div>
+      </div>
+      <div id="location">КВАРТИРА МИРЫ</div>
+      <div id="hint">WASD — движение · E — взаимодействие · мышь — обзор</div>
+      <div id="toast" role="status"></div>
+      <div id="interaction" class="panel hidden"></div>
+      <div id="help" class="panel">
+        <button id="closeHelp" aria-label="Закрыть">×</button>
+        <b>Твоя новая жизнь начинается</b>
+        <p>Мире 18 лет. У неё есть небольшая квартира и всего 1 000 ₽. Исследуй город, ищи работу и следи за потребностями.</p>
+        <p class="muted">WASD — ходить · мышь — осматриваться · E — действие · Esc — закрыть окно</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
