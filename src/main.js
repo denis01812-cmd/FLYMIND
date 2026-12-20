@@ -134,9 +134,9 @@ function makePerson(parent,name,x,z,shirtColor,route){
 }
 const mother=makePerson(home,'Мама Миры',-4,0,0x8d718f,[[-4,0],[-3,1],[-4,2]]);
 makePerson(home,'Папа Миры',4,-4,0x577f9d,[[4,-4],[3,-3],[4,-2]]);
-makePerson(city,'Прохожий',-8,-3,0x577f9d,[[-8,-3],[-8,5],[-8,11],[-8,5]]);
-makePerson(city,'Соседка',9,4,0xa36d83,[[9,4],[9,12],[8,14],[9,4]]);
-makePerson(city,'Курьер',-10,20,0xd39b43,[[-10,20],[-8,20],[-8,27],[-10,27]]);
+makePerson(city,'Прохожий',-3,-2,0x577f9d,[[-3,-2],[-3,4],[-3,8],[-3,4]]);
+makePerson(city,'Соседка',3,4,0xa36d83,[[3,4],[3,9],[4,11],[3,4]]);
+makePerson(city,'Курьер',-4,13,0xd39b43,[[-4,13],[-2,13],[-2,17],[-4,17]]);
 makePerson(city,'Продавец',2,-21,0x578d77,[[2,-21],[3,-21],[3,-22],[2,-22]]);
 makePerson(city,'Студент',11,-27,0x6b78a7,[[11,-27],[11,-20],[12,-18],[11,-27]]);
 makePerson(city,'Рабочий',-12,30,0x967b55,[[-12,30],[-10,30],[-10,34],[-12,34]]);
@@ -161,7 +161,8 @@ const perchCity=new THREE.Vector3(-10,1.1,5);
 
 const state={money:1000,satiety:72,energy:86,age:18,day:1,location:'КВАРТИРА',behavior:'осматривается',paused:false};
 let apartmentMode=true, currentGoal=null, goalKind='explore', goalTimer=0, brainTimer=0, flyYaw=0;
-let observerYaw=0, observerPitch=.18, observerDistance=1.35, dragging=false,lastX=0,lastY=0;
+let observerYaw=0, observerPitch=.18, observerDistance=4.1, dragging=false,lastX=0,lastY=0;
+currentGoal=new THREE.Vector3(0,.45,7.3); goalKind='exit'; goalTimer=15; state.behavior='летит к выходу';
 const ageEl=document.querySelector('#age'),moneyEl=document.querySelector('#money');
 const hungerEl=document.querySelector('#hunger'),energyEl=document.querySelector('#energy');
 const locationEl=document.querySelector('#location'),behaviorEl=document.querySelector('#behavior');
@@ -204,7 +205,7 @@ window.addEventListener('pointermove',event=>{
   lastX=event.clientX;lastY=event.clientY;
 });
 canvas.addEventListener('wheel',event=>{
-  observerDistance=THREE.MathUtils.clamp(observerDistance+event.deltaY*.002,.55,3.8);
+  observerDistance=THREE.MathUtils.clamp(observerDistance+event.deltaY*.003,1.1,11);
 },{passive:true});
 
 function changeScene(){
@@ -243,7 +244,7 @@ function chooseGoal(){
     const streetStops=[
       new THREE.Vector3(-8,.55,-3),new THREE.Vector3(9,.55,4),
       new THREE.Vector3(-10,.55,20),new THREE.Vector3(2,.55,-21),
-      new THREE.Vector3(11,.55,-27),new THREE.Vector3(0,.55,8)
+      new THREE.Vector3(11,.55,-27),new THREE.Vector3(0,.55,4.8)
     ];
     const next=streetStops[Math.floor(Math.random()*streetStops.length)];
     currentGoal=next.clone();goalKind=next.z<5.4&&Math.abs(next.x)<6?'home':'explore';
