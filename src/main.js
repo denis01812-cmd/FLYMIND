@@ -134,7 +134,12 @@ const interactables=[
  {name:'shop',pos:new THREE.Vector3(0,0,-25),radius:5},
  {name:'job',pos:new THREE.Vector3(15,0,15),radius:7}
 ];
-function setLocation(){const inside=mira.position.x<6&&mira.position.x>-6&&mira.position.z<6&&mira.position.z>-6;state.inside=inside;state.location=inside?'КВАРТИРА МИРЫ':'УЛИЦЫ ГОРОДА';updateHud();}
+let apartmentMode=true;
+function setLocation(){
+ if(apartmentMode && mira.position.z>6){apartmentMode=false;apartment.visible=false;world.visible=true;toast('Ты вышла из дома. Город открыт для исследования.');}
+ else if(!apartmentMode && mira.position.z<5.5 && Math.abs(mira.position.x)<6){apartmentMode=true;world.visible=false;apartment.visible=true;toast('Ты вернулась в квартиру.');}
+ state.inside=apartmentMode;state.location=apartmentMode?'КВАРТИРА МИРЫ':'УЛИЦЫ ГОРОДА';
+}
 function nearest(){let best=null,dist=Infinity;for(const o of interactables){const d=mira.position.distanceTo(o.pos);if(d<o.radius&&d<dist){best=o;dist=d;}}return best;}
 function startWorld(){world.visible=true;apartment.visible=false;mira.position.set(0,0,1.8);state.location='УЛИЦЫ ГОРОДА';}
 function enterApartment(){apartment.visible=true;world.visible=false;mira.position.set(0,0,1.8);state.location='КВАРТИРА МИРЫ';}
