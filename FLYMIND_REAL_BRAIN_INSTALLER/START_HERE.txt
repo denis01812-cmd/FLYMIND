@@ -1,0 +1,7 @@
+1) Распакуй архив.
+2) В PowerShell перейди в распакованную папку, например:
+   cd "D:\СОХРАНЕНИЯ ЯНДЕКСА\FLYMIND_INSTALLER"
+3) Выполни:
+   powershell -ExecutionPolicy Bypass -File .\INSTALL_FLYMIND.ps1
+4) После установки запусти:
+   powershell -ExecutionPolicy Bypass -File "D:\СОХРАНЕНИЯ ЯНДЕКСА\FLYMIND_REAL\RUN_FLYMIND.ps1"
